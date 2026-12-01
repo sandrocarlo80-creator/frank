@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deejay Frank - Radio Corigliano Rossano</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #ffffff;
+      background-color: #070b18;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(255, 42, 157, 0.24), transparent 42%),
+        radial-gradient(circle at 80% 80%, rgba(0, 242, 255, 0.24), transparent 42%),
+        linear-gradient(150deg, #050811 0%, #0d142b 55%, #060913 100%);
+      padding: 16px;
+      overflow-x: hidden;
+    }
+
+    .console-box {
+      width: 100%;
+      max-width: 720px;
+      background-color: #0d1326;
+      border: 2px solid #00f2ff;
+      border-radius: 22px;
+      padding: 20px 16px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.75);
+      text-align: center;
+    }
+
+    .top-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .live-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background-color: #ff1e8a;
+      color: #ffffff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #ffffff;
+      animation: blinkDot 1s infinite;
+    }
+
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+
+    .info-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      background-color: #162242;
+      color: #ffcc00;
+      border: 1px solid #ffcc00;
+    }
+
+    .sign-stage {
+      background-color: #060914;
+      border: 1px solid rgba(0, 242, 255, 0.35);
+      border-radius: 16px;
+      padding: 22px 12px;
+      margin-bottom: 18px;
+    }
+
+    .radio-label {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #7dd8ff;
+      margin-bottom: 8px;
+    }
+
+    .dj-3d-title {
+      display: inline-block;
+      font-size: 2.8rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1.1;
+      animation:
+        swing3d 3.8s ease-in-out infinite alternate,
+        rainbow3d 4.5s linear infinite;
+    }
+
+    @keyframes swing3d {
+      0% { transform: rotate(-3deg) scale(0.98); }
+      100% { transform: rotate(3deg) scale(1.03); }
+    }
+
+    @keyframes rainbow3d {
+      0% {
+        color: #00f2ff;
+        text-shadow:
+          0 2px 0 #007c8a,
+          0 4px 0 #00515c,
+          0 6px 0 #002c33,
+          0 10px 18px rgba(0, 242, 255, 0.55);
+      }
+      25% {
+        color: #ff2a9d;
+        text-shadow:
+          0 2px 0 #9e0e5c,
+          0 4px 0 #6b063d,
+          0 6px 0 #3d0222,
+          0 10px 18px rgba(255, 42, 157, 0.55);
+      }
+      50% {
+        color: #ffd000;
+        text-shadow:
+          0 2px 0 #9c7e00,
+          0 4px 0 #695500,
+          0 6px 0 #3b3000,
+          0 10px 18px rgba(255, 208, 0, 0.55);
+      }
+      75% {
+        color: #00ff9d;
+        text-shadow:
+          0 2px 0 #008c56,
+          0 4px 0 #005e39,
+          0 6px 0 #003620,
+          0 10px 18px rgba(0, 255, 157, 0.55);
+      }
+      100% {
+        color: #00f2ff;
+        text-shadow:
+          0 2px 0 #007c8a,
+          0 4px 0 #00515c,
+          0 6px 0 #002c33,
+          0 10px 18px rgba(0, 242, 255, 0.55);
+      }
+    }
+
+    .station-name {
+      margin-top: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #ffffff;
+    }
+
+    .decks-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .deck-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .disc {
+      position: relative;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background-color: #101526;
+      border: 3px solid #00f2ff;
+      animation: spinWheel 3.4s linear infinite;
+    }
+
+    .disc.right-disc {
+      border-color: #ff2a9d;
+      animation-duration: 3s;
+    }
+
+    .disc::before {
+      content: "";
+      position: absolute;
+      top: 8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 6px;
+      height: 16px;
+      border-radius: 3px;
+      background-color: #ffffff;
+    }
+
+    .disc::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background-color: #ffcc00;
+    }
+
+    @keyframes spinWheel {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .deck-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: #b7cde6;
+    }
+
+    .mixer-box {
+      background-color: #070b17;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+    }
+
+    .slider-track {
+      position: relative;
+      width: 8px;
+      height: 70px;
+      background-color: #161f38;
+      border-radius: 6px;
+    }
+
+    .slider-knob {
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 20px;
+      height: 11px;
+      border-radius: 3px;
+      background-color: #00f2ff;
+      animation: moveSliderA 2.6s ease-in-out infinite alternate;
+    }
+
+    .slider-knob.b {
+      background-color: #ff2a9d;
+      animation: moveSliderB 2.2s ease-in-out infinite alternate;
+    }
+
+    @keyframes moveSliderA {
+      0% { top: 6px; }
+      100% { top: 52px; }
+    }
+
+    @keyframes moveSliderB {
+      0% { top: 52px; }
+      100% { top: 8px; }
+    }
+
+    .player-panel {
+      background-color: #091126;
+      border: 1px solid #00f2ff;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+
+    .player-title {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #00ff9d;
+      margin-bottom: 8px;
+    }
+
+    .audio-bar {
+      width: 100%;
+      max-width: 440px;
+      height: 42px;
+      border-radius: 8px;
+    }
+
+    .audio-status {
+      margin-top: 6px;
+      font-size: 12px;
+      color: #a9e8ff;
+    }
+
+    .bars-wrap {
+      height: 46px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 5px;
+      background-color: #060914;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+    }
+
+    .eq-col {
+      width: 7px;
+      height: 8px;
+      border-radius: 4px;
+      background-color: #00ff9d;
+      animation: beatBar 0.8s ease-in-out infinite;
+    }
+
+    .eq-col:nth-child(2n) {
+      background-color: #00f2ff;
+      animation-duration: 0.68s;
+    }
+
+    .eq-col:nth-child(3n) {
+      background-color: #ffd000;
+      animation-duration: 0.96s;
+    }
+
+    .eq-col:nth-child(4n) {
+      background-color: #ff2a9d;
+      animation-delay: 0.2s;
+    }
+
+    @keyframes beatBar {
+      0%, 100% { height: 8px; }
+      50% { height: 32px; }
+    }
+
+    .ticker-box {
+      overflow: hidden;
+      white-space: nowrap;
+      background-color: #091024;
+      border: 1px solid rgba(0, 242, 255, 0.3);
+      border-radius: 10px;
+      padding: 8px 0;
+      margin-bottom: 12px;
+    }
+
+    .ticker-run {
+      display: inline-block;
+      padding-left: 100%;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: #9be7ff;
+      text-transform: uppercase;
+      animation: rollText 15s linear infinite;
+    }
+
+    @keyframes rollText {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
+    .welcome-box {
+      background-color: rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      line-height: 1.45;
+      color: #eef6ff;
+    }
+
+    @media (max-width: 520px) {
+      .dj-3d-title { font-size: 2.05rem; letter-spacing: 2px; }
+      .disc { width: 88px; height: 88px; }
+      .decks-grid { gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="console-box">
+    <div class="top-strip">
+      <div class="live-tag">
+        <span class="live-dot"></span>
+        LIVE ON AIR
+      </div>
+      <div class="info-tag">128 BPM</div>
+    </div>
+
+    <div class="sign-stage">
+      <div class="radio-label">Web Radio Console</div>
+      <div class="dj-3d-title">Deejay Frank</div>
+      <div class="station-name">Radio Corigliano Rossano</div>
+    </div>
+
+    <div class="decks-grid">
+      <div class="deck-col">
+        <div class="disc"></div>
+        <div class="deck-title">Deck A</div>
+      </div>
+
+      <div class="mixer-box">
+        <div class="slider-track"><div class="slider-knob"></div></div>
+        <div class="slider-track"><div class="slider-knob b"></div></div>
+      </div>
+
+      <div class="deck-col">
+        <div class="disc right-disc"></div>
+        <div class="deck-title">Deck B</div>
+      </div>
+    </div>
+
+    <div class="player-panel">
+      <div class="player-title">▶ Premi Play per ascoltare la traccia</div>
+      <audio id="radioPlayer" class="audio-bar" controls loop preload="metadata">
+        <source src="musica.mp3" type="audio/mpeg" />
+        Il tuo browser non supporta l'audio HTML5.
+      </audio>
+      <div id="audioMsg" class="audio-status">Carica <strong>musica.mp3</strong> nella stessa cartella di <strong>index.html</strong> e premi Play.</div>
+    </div>
+
+    <div class="bars-wrap">
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+      <div class="eq-col"></div>
+    </div>
+
+    <div class="ticker-box">
+      <div class="ticker-run">
+        IN CONSOLLE: DEEJAY FRANK - RADIO CORIGLIANO ROSSANO - ITALO DANCE - REVIVAL - REMIX - POP
+      </div>
+    </div>
+
+    <div class="welcome-box">
+      Benvenuti su <strong>Radio Corigliano Rossano</strong> con <strong>Deejay Frank</strong>.
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var player = document.getElementById("radioPlayer");
+      var msg = document.getElementById("audioMsg");
+      if (!player || !msg) return;
+
+      player.addEventListener("playing", function () {
+        msg.textContent = "Audio in riproduzione su Radio Corigliano Rossano.";
+      });
+
+      player.addEventListener("pause", function () {
+        if (!player.ended) {
+          msg.textContent = "Audio in pausa: premi Play per riprendere.";
+        }
+      });
+
+      player.addEventListener("error", function () {
+        msg.innerHTML = "File <strong>musica.mp3</strong> non trovato o non leggibile: controlla che sia caricato su GitHub accanto a <strong>index.html</strong>.";
+      });
+    })();
+  </script>
+</body>
+</html>
